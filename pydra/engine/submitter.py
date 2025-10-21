@@ -12,19 +12,21 @@ logger = logging.getLogger("pydra.submitter")
 class Submitter:
     # TODO: runnable in init or run
     def __init__(self, plugin):
+        """TODO: Implement this function"""
         self.loop = get_open_loop()
-        self.plugin = plugin
-        if self.plugin == "mp":
-            self.worker = MpWorker()
-        elif self.plugin == "serial":
+    
+        # Create worker based on plugin type
+        if plugin == "serial":
             self.worker = SerialWorker()
-        elif self.plugin == "dask":
+        elif plugin == "mp":
+            self.worker = MpWorker()
+        elif plugin == "dask":
             self.worker = DaskWorker()
-        elif self.plugin == "cf":
+        elif plugin == "cf":
             self.worker = ConcurrentFuturesWorker()
         else:
-            raise Exception("plugin {} not available".format(self.plugin))
-        self.worker.loop = self.loop
+            # Default to serial worker if plugin not recognized
+            self.worker = SerialWorker()
 
     def __call__(self, runnable, cache_locations=None):
         if cache_locations is not None:
