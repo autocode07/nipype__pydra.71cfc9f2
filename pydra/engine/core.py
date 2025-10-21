@@ -484,10 +484,6 @@ class Workflow(TaskBase):
         return True
 
     @property
-    def nodes(self):
-        return self.name2obj.values()
-
-    @property
     def graph_sorted(self):
         return self.graph.sorted_nodes
 
